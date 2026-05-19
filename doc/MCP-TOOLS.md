@@ -396,7 +396,7 @@ Claude ←→ MCP (stdio) ←→ Python Server ←→ Immich REST API
 ```
 
 - **Protocol**: stdio (standard MCP transport for Claude Code / Cowork)
-- **Auth**: Immich API key passed via environment variable (never exposed to Claude)
+- **Auth**: Immich API key passed via environment variable (never exposed to Claude). See [API-PERMISSIONS.md](./API-PERMISSIONS.md) for the recommended Immich API key permission sets.
 - **Thumbnail delivery**: Base64 data URIs embedded directly in self-contained HTML galleries — required because the Cowork viewer runs in an `about:` sandbox that blocks all external network requests
 
 For a detailed explanation of the thumbnail delivery architecture and why base64 embedding is the only viable approach in Cowork, see [ARCHITECTURE.md](./ARCHITECTURE.md).

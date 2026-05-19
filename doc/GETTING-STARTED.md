@@ -9,7 +9,7 @@ Step-by-step guide to installing, configuring, and running the Immich Photo Mana
 ### Required
 
 - **Immich instance** — Self-hosted, any recent version (v1.90+). [Installation guide](https://immich.app/docs/install/docker-compose)
-- **Immich API key** — Generated from Immich web UI → User Settings → API Keys. [How to create one](https://immich.app/docs/features/command-line-interface#obtain-the-api-key)
+- **Immich API key** — Generated from Immich web UI -> User Settings -> API Keys. See [API key permissions](./API-PERMISSIONS.md) for the recommended full-feature and read-only permission sets.
 - **Python 3.10+** — To run the MCP server. [Download Python](https://www.python.org/downloads/)
 - **Claude** — Desktop app with Cowork mode, or Claude Code CLI
 - **uv** — Required only for the `uvx` install path. [Installation guide](https://docs.astral.sh/uv/getting-started/installation/)
@@ -138,7 +138,7 @@ These are set automatically by `setup-mcp.sh` inside `.mcp.json`:
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `IMMICH_BASE_URL` | Yes | — | Your Immich server URL (e.g., `https://photos.example.com`) |
-| `IMMICH_API_KEY` | Yes | — | API key from Immich user settings |
+| `IMMICH_API_KEY` | Yes | — | API key from Immich user settings with the required [permissions](./API-PERMISSIONS.md) |
 | `PYTHONPATH` | Local checkout only | — | Path to `src/` directory in the cloned repo |
 | `MCP_TRANSPORT` | No | `stdio` | Use `stdio` for MCP clients; set `http` for Streamable HTTP |
 
@@ -239,7 +239,7 @@ See [SKILLS.md](./SKILLS.md) for detailed documentation of every skill.
 The `/api/server/ping` endpoint is **public** — it returns `{"res":"pong"}` without authentication. This means a successful ping does NOT confirm your API key works. To verify the key, test a protected endpoint:
 
 ```bash
-curl -H "x-api-key: YOUR_KEY" https://your-server/api/users/me
+curl -H "x-api-key: YOUR_KEY" https://your-server/api/server/version
 ```
 
 If you get `{"message":"Invalid API key","error":"Unauthorized","statusCode":401}`, the key is wrong. Common causes:
@@ -269,5 +269,6 @@ If you get `{"message":"Invalid API key","error":"Unauthorized","statusCode":401
 ## Further Reading
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — How base64-embedded thumbnails solve the Cowork sandbox restriction, with full data flow diagrams
-- [MCP-TOOLS.md](./MCP-TOOLS.md) — Complete reference for all 36 MCP tools
+- [API-PERMISSIONS.md](./API-PERMISSIONS.md) — Recommended Immich API key permissions for full-feature and read-only use
+- [MCP-TOOLS.md](./MCP-TOOLS.md) — Complete reference for all 50 MCP tools
 - [SKILLS.md](./SKILLS.md) — Detailed documentation for all 11 skills

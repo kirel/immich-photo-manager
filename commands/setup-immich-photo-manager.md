@@ -13,7 +13,62 @@ This skill handles both **first-time setup** and **credential updates** (e.g. AP
 Before starting, verify these are available:
 
 1. **Immich instance** — Ask the user for their Immich server URL (e.g., `http://192.168.1.100:2283` or `https://photos.example.com`)
-2. **Immich API key** — The user needs to generate one from Immich → User Settings → API Keys. Link: https://immich.app/docs/features/command-line-interface#obtain-the-api-key
+2. **Immich API key** — The user needs to generate one from Immich -> User Settings -> API Keys. Link: https://immich.app/docs/features/command-line-interface#obtain-the-api-key
+
+Recommended full-feature permissions:
+
+```text
+asset.read
+asset.view
+asset.update
+asset.delete
+asset.upload
+timeline.read
+album.read
+album.create
+album.update
+album.delete
+albumAsset.create
+albumAsset.delete
+sharedLink.read
+sharedLink.create
+sharedLink.update
+sharedLink.delete
+person.read
+person.update
+person.statistics
+person.merge
+face.read
+face.update
+duplicate.read
+duplicate.delete
+tag.read
+tag.create
+tag.update
+tag.delete
+tag.asset
+server.statistics
+server.versionCheck
+```
+
+For read-only search, browsing, reports, thumbnails, galleries, and status checks, use:
+
+```text
+asset.read
+asset.view
+timeline.read
+album.read
+sharedLink.read
+person.read
+person.statistics
+face.read
+duplicate.read
+tag.read
+server.statistics
+server.versionCheck
+```
+
+If the user's Immich version shows `album.addAsset` / `album.removeAsset` instead of `albumAsset.create` / `albumAsset.delete`, use the names shown in their Immich UI.
 
 ## Setup Workflow
 

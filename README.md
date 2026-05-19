@@ -34,7 +34,7 @@ GPS coordinates, CLIP visual search, and temporal matching — combined in one r
 ### Prerequisites
 
 - A running [Immich](https://immich.app) instance (self-hosted, v1.90+)
-- An Immich API key ([how to create one](https://immich.app/docs/features/command-line-interface#obtain-the-api-key))
+- An Immich API key ([how to create one](https://immich.app/docs/features/command-line-interface#obtain-the-api-key)) with the required [API key permissions](doc/API-PERMISSIONS.md)
 - **Python 3.10+** with `pip` ([download](https://www.python.org/downloads/))
 
 ### Install as Claude Plugin (recommended)
