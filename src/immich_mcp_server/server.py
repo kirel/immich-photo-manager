@@ -470,6 +470,31 @@ async def search_metadata(
 
 
 @mcp.tool()
+async def list_person_assets(
+    ctx: Context, person_id: str, page: int = 1, size: int = 50
+) -> str:
+    """List photos and videos containing a recognized person.
+
+    Use this after search_people or list_people. It calls Immich's stable
+    metadata search with `personIds`, and returns matching asset IDs ready for
+    get_asset_thumbnail(size='preview') or get_asset_faces verification.
+
+    Args:
+        person_id: Person UUID from search_people or list_people.
+        page: Page number, starting from 1.
+        size: Results per page (1-200, default 50).
+
+    Returns: JSON with total match count, current page, and matching assets.
+    """
+    result = await _client(ctx).list_person_assets(
+        person_id=person_id, page=page, size=min(size, 200)
+    )
+    assets = result.get("assets", {}).get("items", [])
+    total = result.get("assets", {}).get("total", 0)
+    return json.dumps({"total": total, "page": page, "assets": assets}, default=str)
+
+
+@mcp.tool()
 async def search_smart(
     ctx: Context,
     query: str,

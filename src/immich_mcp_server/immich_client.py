@@ -238,6 +238,21 @@ class ImmichClient:
             body["type"] = asset_type
         return await self._request("POST", "/search/metadata", json=body)
 
+    async def list_person_assets(
+        self, person_id: str, page: int = 1, size: int = 50
+    ) -> dict:
+        """List library assets containing one recognized person."""
+        return await self._request(
+            "POST",
+            "/search/metadata",
+            json={
+                "personIds": [person_id],
+                "page": page,
+                "size": size,
+                "withPeople": True,
+            },
+        )
+
     async def search_smart(
         self,
         query: str,
